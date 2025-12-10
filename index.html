@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Bug Hunters — Web Game</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Bug Hunters!</h1>
+    <p class="subtitle">Local hot-seat web version — 2 to 4 players. Place bugs (B) and optimisation squares (O), then SCAN or DEBUG opponents' grids.</p>
+  </header>
+
+  <main>
+    <section id="setup" class="panel">
+      <h2>Setup</h2>
+      <div class="controls">
+        <label>Number of players:
+          <select id="playerCount">
+            <option>2</option>
+            <option selected>3</option>
+            <option>4</option>
+          </select>
+        </label>
+        <label>Bugs per player:
+          <input id="bugsPerPlayer" type="number" min="1" max="10" value="5" />
+        </label>
+        <label>Optimisation squares (per player):
+          <input id="optPerPlayer" type="number" min="0" max="6" value="3" />
+        </label>
+        <button id="startBtn">Start Game / Placement</button>
+      </div>
+      <p class="note">During placement each player will place their bugs (B) and optimisation squares (O) secretly.</p>
+    </section>
+
+    <section id="placement" class="panel hidden">
+      <h2>Placement — <span id="placingPlayerName"></span></h2>
+      <p>Click cells to toggle: <strong>B</strong> (bug) / <strong>O</strong> (optimisation) / empty. Use the buttons to finish.</p>
+      <div id="placementGrid" class="grid"></div>
+      <div class="placement-controls">
+        <button id="clearPlacement">Clear</button>
+        <button id="finishPlacement">Finish placement</button>
+      </div>
+      <p id="placementStatus"></p>
+    </section>
+
+    <section id="game" class="panel hidden">
+      <h2>Game — Turn: <span id="currentPlayerName"></span></h2>
+      <div class="top-controls">
+        <div>
+          <label>Target player:
+            <select id="targetPlayer"></select>
+          </label>
+          <label>Action:
+            <select id="actionSelect">
+              <option value="scan">SCAN</option>
+              <option value="debug">DEBUG</option>
+            </select>
+          </label>
+          <button id="performAction">Perform on clicked cell</button>
+        </div>
+        <div class="scores" id="scoresBox"></div>
+      </div>
+
+      <div class="boards-row">
+        <div>
+          <h3>Your Board (hidden to others)</h3>
+          <div id="myBoard" class="grid small"></div>
+        </div>
+        <div>
+          <h3>Target Board (revealed actions only)</h3>
+          <div id="targetBoard" class="grid small"></div>
+        </div>
+      </div>
+
+      <p class="info">Click a cell on the target board to pick coordinates for SCAN/DEBUG, then press Perform Action. SCAN replies YES if any bug of the target is in the 8-neighbourhood.</p>
+      <div id="log" class="log"></div>
+      <div class="turn-controls">
+        <button id="endTurn">End Turn</button>
+      </div>
+    </section>
+
+    <section id="end" class="panel hidden">
+      <h2>Game Over</h2>
+      <div id="finalScores"></div>
+      <button id="restart">Play Again</button>
+    </section>
+  </main>
+
+  <footer>
+    <p>Implements rules from the provided sheet. This is a local hot-seat implementation — no networking.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
