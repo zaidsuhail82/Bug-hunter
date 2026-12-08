@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Bug Hunters — Web Game</title>
+  <title>Bug Hunters</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header>
     <h1>Bug Hunters!</h1>
-    <p class="subtitle">Local hot-seat web version — 2 to 4 players. Place bugs (B) and optimisation squares (O), then SCAN or DEBUG opponents' grids.</p>
+    <p class="subtitle">A hot-seat game for 2 to 4 players on one screen. Place bugs (B) and optimisation squares (O), then SCAN or DEBUG opponents' grids.</p>
   </header>
 
   <main>
@@ -35,7 +35,7 @@
     </section>
 
     <section id="placement" class="panel hidden">
-      <h2>Placement — <span id="placingPlayerName"></span></h2>
+      <h2>Placement: <span id="placingPlayerName"></span></h2>
       <p>Click cells to toggle: <strong>B</strong> (bug) / <strong>O</strong> (optimisation) / empty. Use the buttons to finish.</p>
       <div id="placementGrid" class="grid"></div>
       <div class="placement-controls">
@@ -46,7 +46,7 @@
     </section>
 
     <section id="game" class="panel hidden">
-      <h2>Game — Turn: <span id="currentPlayerName"></span></h2>
+      <h2>Turn: <span id="currentPlayerName"></span></h2>
       <div class="top-controls">
         <div>
           <label>Target player:
@@ -89,7 +89,7 @@
   </main>
 
   <footer>
-    <p>Implements rules from the provided sheet. This is a local hot-seat implementation — no networking.</p>
+    <p>Implements rules from the provided sheet. Play on one screen, passing it between players.</p>
   </footer>
 
   <script src="script.js"></script>
